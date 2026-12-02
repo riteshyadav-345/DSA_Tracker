@@ -6,9 +6,9 @@
 
 A full-stack learning workspace for data structures, algorithms and interview preparation — not just a checklist of solved problems.
 
-**579 curated problems · 20 topics · Smart revision · Personal analytics**
+**579 curated problems · 20 topics · 17 interactive concepts · Smart revision · Personal analytics**
 
-[**Explore the live website**](https://ritx-dsa-practice.pointytruffle16.chatgpt.site/) · [Features](#-what-you-can-do) · [Screenshots](#-website-screenshots) · [Run locally](#-run-locally)
+[**Explore the live website**](https://ritx-dsa-practice.pointytruffle16.chatgpt.site/) · [Concept Lab](#-interactive-concept-lab) · [Features](#-what-you-can-do) · [Screenshots](#-website-screenshots) · [Run locally](#-run-locally)
 
 </div>
 
@@ -26,7 +26,7 @@ The problem catalog is curated with inspiration from Striver's A2Z DSA Sheet, Le
 
 Visit **[DSA Practice Tracker](https://ritx-dsa-practice.pointytruffle16.chatgpt.site/)**.
 
-- **Browse as a guest:** No sign-in is required to explore the full problem catalog, filter questions or follow the learning roadmap.
+- **Browse as a guest:** No sign-in is required to explore the full problem catalog, filter questions, study interactive concepts or follow the learning roadmap.
 - **Create your personal workspace:** Sign in with your ChatGPT account to save progress, notes, bookmarks, revision schedules and mistake history.
 - **Practice on your preferred platform:** Open exercise links directly in LeetCode or GeeksforGeeks. The tracker does not submit solutions or automatically import external submission results.
 
@@ -37,6 +37,7 @@ Visit **[DSA Practice Tracker](https://ritx-dsa-practice.pointytruffle16.chatgpt
 | 📚 Problem library | Discover 579 curated easy, medium and hard problems across 20 DSA topics. |
 | 🔍 Smart filters | Search problems by title; filter topics, difficulty, algorithm patterns and practice platform. Signed-in users can also filter progress, confidence and bookmarks. |
 | 📈 Personal dashboard | Set daily goals, track completed questions, weekly activity, streaks and topic progress. |
+| 🎬 Interactive Concept Lab | Explore 17 foundational and advanced DSA concepts through step-by-step animations, quick quizzes and related practice. |
 | 🗺️ Learning roadmap | Follow a suggested path from foundations to advanced DSA topics, with completion tracking after sign-in. |
 | 🔁 Smart revisions | Revisit solved or difficult questions at confidence-aware intervals of 1, 3, 7, 15 and 30 days. |
 | 🧠 Mistake analytics | Record recurring mistakes such as bounds errors, indexing issues, incorrect initialization and flawed logic; identify areas to improve. |
@@ -46,6 +47,27 @@ Visit **[DSA Practice Tracker](https://ritx-dsa-practice.pointytruffle16.chatgpt
 | 💡 Guided learning | Reveal progressive, pattern-based hints and use a prepared coaching prompt when you need more help. |
 | ⭐ Bookmarks and custom problems | Save questions for later, create personal topics and add questions to your own library. |
 | 🌙 Themes and backup | Switch between light and dark mode and export your personal progress as a JSON backup. |
+
+## 🎬 Interactive Concept Lab
+
+**[Open Learn Concepts](https://ritx-dsa-practice.pointytruffle16.chatgpt.site/?view=learn)** — available to every visitor, without signing in.
+
+Instead of memorizing solutions, students can watch how each algorithm changes its state and control the dry run at their own pace. All animations are generated from original, deterministic example traces.
+
+| Area | Interactive lessons |
+| --- | --- |
+| Sorting and searching | Bubble Sort, Merge Sort, Binary Search |
+| Arrays and strings | Sliding Window, Two Pointers, Prefix Sums, KMP String Matching |
+| Data structures | Monotonic Stack, Linked List Reversal, Min Heap & Priority Queue |
+| Graphs | Dijkstra vs A*, BFS vs DFS, Disjoint Set Union, Topological Sort |
+| Other essential patterns | Dynamic Programming, Backtracking, XOR |
+
+- Play, pause, replay, step forward or backward, change speed, or scrub to any step.
+- See the active elements, processed nodes, frontier, pointers, intermediate values and final answer.
+- Compare Dijkstra against A* on the same weighted graph; both find cost 4, while A* expands fewer vertices in this specific example.
+- Review key intuition, time/space complexity and common mistakes. Test understanding with a short multiple-choice question.
+- Jump directly to the relevant filtered questions in the existing problem library.
+- Lesson exploration and quiz state are local to the current visit; the Lab does not store personal progress.
 
 ## 📸 Website screenshots
 
@@ -115,6 +137,7 @@ flowchart LR
 | --- | :---: | :---: |
 | Problem library, search and direct links | ✅ | ✅ |
 | Roadmap and algorithm-pattern filters | ✅ | ✅ |
+| Interactive Concept Lab and quizzes | ✅ | ✅ |
 | Light and dark mode | ✅ | ✅ |
 | Progress dashboard and activity history | — | ✅ |
 | Notes, bookmarks and custom problems | — | ✅ |
@@ -163,19 +186,21 @@ DSA_Tracker/
 │   ├── api/tracker/        # Tracker API routes
 │   ├── chatgpt-auth.ts    # Hosted identity integration
 │   ├── page.tsx           # Main practice workspace
-│   └── globals.css        # Responsive UI and themes
-├── components/            # Dashboard and UI components
+│   ├── globals.css        # Responsive UI and themes
+│   └── concepts.css       # Interactive lesson styling
+├── components/            # Dashboard, Concept Lab and UI components
 ├── lib/
 │   ├── catalog.ts          # Original problem catalog
 │   ├── catalog-expansion.ts # Additional curated problems
 │   ├── tracker.ts          # Tracker schemas and migration
 │   ├── practice.ts         # Learning and revision logic
+│   ├── concepts.ts         # Deterministic algorithm traces and quizzes
 │   └── tracker-access.ts   # Per-account read/write isolation
 ├── db/                    # D1 database schema
 ├── drizzle/               # Database migrations
 ├── docs/                  # Runtime documentation and images
 ├── public/                # Static assets
-├── tests/                 # Catalog, learning and access-control tests
+├── tests/                 # Catalog, learning, algorithm and access-control tests
 └── worker/                # Production Worker entry point
 ```
 
@@ -219,7 +244,7 @@ node --import tsx --test tests/*.test.ts
 npx tsc --noEmit
 ```
 
-The current test suite covers catalog uniqueness, non-destructive catalog upgrades, revision timing, streak calculations, notes and preferences, anonymous access and account isolation.
+The current test suite covers catalog uniqueness, non-destructive catalog upgrades, revision timing, streak calculations, notes and preferences, correctness of the 17 interactive lesson traces, matching practice problems, anonymous access and account isolation.
 
 ## ☁️ Deployment
 
