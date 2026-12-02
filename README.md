@@ -1,56 +1,254 @@
+<div align="center">
+
 # DSA Practice Tracker
 
-A DSA learning and interview preparation workspace built around deliberate practice, revision, and learning from recurring mistakes.
+### Master DSA, one problem at a time.
 
-**Live website:** [DSA Practice Tracker](https://ritx-dsa-practice.pointytruffle16.chatgpt.site/)
+A full-stack learning workspace for data structures, algorithms and interview preparation — not just a checklist of solved problems.
 
-## Features
+**579 curated problems · 20 topics · Smart revision · Personal analytics**
 
-- 579 curated DSA problems in 20 topics, with direct LeetCode and GeeksforGeeks practice links.
-- Pattern, topic, difficulty, status and platform filters.
-- Personalized dashboard, goals, streaks, heatmap and topic progress.
-- Spaced-repetition revision queue, confidence ratings, bookmarks and timed practice.
-- Mistake log, personal notes and complexity analysis.
-- Public guest browsing; authenticated users have separate database records.
+[**Explore the live website**](https://ritx-dsa-practice.pointytruffle16.chatgpt.site/) · [Features](#-what-you-can-do) · [Screenshots](#-website-screenshots) · [Run locally](#-run-locally)
 
-## Tech stack
+</div>
 
-TypeScript, React, Vinext/Vite, Cloudflare Workers, Cloudflare D1, Drizzle ORM, Zod and CSS.
+[![DSA Practice Tracker — live public problem library](docs/images/problem-library.jpg)](https://ritx-dsa-practice.pointytruffle16.chatgpt.site/)
 
-## Run locally
+## 🎯 About the project
 
-Use Node.js 22.13 or later and npm.
+DSA preparation is more than solving a large number of questions. It is about recognizing patterns, understanding complexity, remembering approaches and avoiding the same errors in future attempts.
+
+**DSA Practice Tracker** brings those activities into one responsive workspace. Students and developers can discover relevant problems, open them on LeetCode or GeeksforGeeks, organize their progress, make personal notes, record mistakes and revisit questions at spaced intervals. The goal is to build consistent problem-solving skills for coding interviews and placements.
+
+The problem catalog is curated with inspiration from Striver's A2Z DSA Sheet, LeetCode study plans and NeetCode, and includes original topic and pattern categorization.
+
+## 🌐 Live website
+
+Visit **[DSA Practice Tracker](https://ritx-dsa-practice.pointytruffle16.chatgpt.site/)**.
+
+- **Browse as a guest:** No sign-in is required to explore the full problem catalog, filter questions or follow the learning roadmap.
+- **Create your personal workspace:** Sign in with your ChatGPT account to save progress, notes, bookmarks, revision schedules and mistake history.
+- **Practice on your preferred platform:** Open exercise links directly in LeetCode or GeeksforGeeks. The tracker does not submit solutions or automatically import external submission results.
+
+## ✨ What you can do
+
+| Feature | How it helps |
+| --- | --- |
+| 📚 Problem library | Discover 579 curated easy, medium and hard problems across 20 DSA topics. |
+| 🔍 Smart filters | Search problems by title; filter topics, difficulty, algorithm patterns and practice platform. Signed-in users can also filter progress, confidence and bookmarks. |
+| 📈 Personal dashboard | Set daily goals, track completed questions, weekly activity, streaks and topic progress. |
+| 🗺️ Learning roadmap | Follow a suggested path from foundations to advanced DSA topics, with completion tracking after sign-in. |
+| 🔁 Smart revisions | Revisit solved or difficult questions at confidence-aware intervals of 1, 3, 7, 15 and 30 days. |
+| 🧠 Mistake analytics | Record recurring mistakes such as bounds errors, indexing issues, incorrect initialization and flawed logic; identify areas to improve. |
+| 📝 Problem notebook | Save your approach, time and space complexity, tricky edge cases, lessons and personal code notes. |
+| 🏷️ Pattern-based practice | Recognize techniques such as two pointers, sliding window, prefix sums, binary search on answer, monotonic stacks, DSU and dynamic programming. |
+| ⏱️ Timed practice | Pick a problem, start a configurable interview timer and record your attempt. |
+| 💡 Guided learning | Reveal progressive, pattern-based hints and use a prepared coaching prompt when you need more help. |
+| ⭐ Bookmarks and custom problems | Save questions for later, create personal topics and add questions to your own library. |
+| 🌙 Themes and backup | Switch between light and dark mode and export your personal progress as a JSON backup. |
+
+## 📸 Website screenshots
+
+These are screenshots of the live public website, captured in guest mode. They show the real interface without exposing anyone's personal practice history.
+
+### 1. Problem library
+
+Browse the curated catalog and use direct practice links, tags, search and topic filters. Signing in unlocks progress tracking.
+
+_The full problem library is shown in the overview image above._
+
+### 2. DSA learning roadmap
+
+A guided sequence from array and string fundamentals to trees, graphs, recursion and dynamic programming.
+
+![Interactive DSA learning roadmap with topic cards](docs/images/learning-roadmap.jpg)
+
+### 3. Dark mode and algorithm-pattern filters
+
+Switch to dark mode and practice a specific technique. The example below filters questions tagged with the shortest-path pattern.
+
+![Dark mode problem library filtered to shortest-path questions](docs/images/pattern-filters-dark.jpg)
+
+## 📊 Problem catalog
+
+| Difficulty | Problems |
+| --- | ---: |
+| 🟢 Easy | 162 |
+| 🟡 Medium | 351 |
+| 🔴 Hard | 66 |
+| **Total** | **579** |
+
+The catalog contains **540 direct LeetCode links** and **192 direct GFG links**, with overlap between the platforms. Some GFG links point to analogous exercises with different constraints; where a direct equivalent is unavailable, the GFG practice bank is available instead.
+
+### Topic-wise roadmap
+
+| Learning stage | Included topics | Problems |
+| --- | --- | ---: |
+| Foundations | Arrays, Strings, Hashing, Math & Number Theory | 109 |
+| Search and array patterns | Two Pointers, Prefix Sums, Sliding Window, Binary Search, Sorting & Intervals, Matrix, Bit Manipulation | 161 |
+| Core data structures | Linked Lists, Stack & Queue, Trees, Heap & Priority Queue, Tries | 147 |
+| Advanced problem solving | Recursion & Backtracking, Greedy, Graphs, Dynamic Programming | 162 |
+
+Counts describe the default curated catalog. Each signed-in user can also add their own problems and topics.
+
+## 🔄 Recommended daily workflow
+
+1. **Choose** a topic, difficulty or algorithm pattern.
+2. **Solve** the selected question on LeetCode or GFG.
+3. **Reflect** on your approach, complexity and edge cases in the notebook.
+4. **Record mistakes** and rate your confidence honestly.
+5. **Review** the problem when it appears in your revision queue.
+
+```mermaid
+flowchart LR
+  A[Discover problem] --> B[Solve externally]
+  B --> C[Record progress]
+  C --> D[Notes and mistakes]
+  D --> E[Spaced revision]
+  E --> F[Review and improve]
+  F --> A
+```
+
+## 👥 Guest vs. signed-in experience
+
+| Capability | Public guest | Signed-in user |
+| --- | :---: | :---: |
+| Problem library, search and direct links | ✅ | ✅ |
+| Roadmap and algorithm-pattern filters | ✅ | ✅ |
+| Light and dark mode | ✅ | ✅ |
+| Progress dashboard and activity history | — | ✅ |
+| Notes, bookmarks and custom problems | — | ✅ |
+| Revision scheduling and mistakes | — | ✅ |
+| Timed sessions and data export | — | ✅ |
+
+## 🛠️ Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Languages | TypeScript, CSS |
+| Frontend | React, Vinext, Vite |
+| Backend | Cloudflare Workers, tracker API |
+| Database | Cloudflare D1 (SQLite) |
+| Data access | Drizzle ORM |
+| Validation | Zod |
+| Authentication | Host-provided, server-verified account identity |
+| Testing | Node.js test runner and TypeScript type checks |
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+  A[React user interface] --> B[Tracker API / GET]
+  A --> C[Tracker API / PUT]
+  B --> D{Verified account?}
+  D -->|No| E[Public seed catalog]
+  D -->|Yes| F[Read user's record]
+  C --> G{Verified account?}
+  G -->|No| H[401 response]
+  G -->|Yes| I[Validate data + revision]
+  I --> J[Write user's record]
+  F --> K[(Cloudflare D1)]
+  J --> K
+```
+
+The server uses the authenticated account's stable identifier to select and update that user's records. Anonymous requests receive a fresh public catalog, and anonymous writes are rejected. Save operations validate the tracker data and check record revisions to help prevent stale updates from overwriting more recent work.
+
+The source repository does **not** contain credentials, live database records or users' personal practice history.
+
+## 📁 Project structure
+
+```text
+DSA_Tracker/
+├── app/
+│   ├── api/tracker/        # Tracker API routes
+│   ├── chatgpt-auth.ts    # Hosted identity integration
+│   ├── page.tsx           # Main practice workspace
+│   └── globals.css        # Responsive UI and themes
+├── components/            # Dashboard and UI components
+├── lib/
+│   ├── catalog.ts          # Original problem catalog
+│   ├── catalog-expansion.ts # Additional curated problems
+│   ├── tracker.ts          # Tracker schemas and migration
+│   ├── practice.ts         # Learning and revision logic
+│   └── tracker-access.ts   # Per-account read/write isolation
+├── db/                    # D1 database schema
+├── drizzle/               # Database migrations
+├── docs/                  # Runtime documentation and images
+├── public/                # Static assets
+├── tests/                 # Catalog, learning and access-control tests
+└── worker/                # Production Worker entry point
+```
+
+## 🚀 Run locally
+
+### Prerequisites
+
+- Node.js 22.13 or later
+- npm
+- Git
+
+### Clone and install
 
 ```bash
+git clone https://github.com/riteshyadav-345/DSA_Tracker.git
+cd DSA_Tracker
 npm run install:ci
+```
+
+### Build and initialize a fresh local database
+
+```bash
 npm run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_dry_toad.sql
+```
+
+Run the database migration only for a fresh local database.
+
+### Start the development server
+
+```bash
 npm run dev
 ```
 
-Open the local address printed by the dev server. Apply the migration only to a fresh local database. Local loopback development supports the starter's simulated sign-in; use the Sign in button to test personal progress.
+Open the local address printed by the dev server. Local loopback development supports the starter's simulated sign-in so you can test personal tracker features.
 
-Run the automated checks:
+### Run checks
 
 ```bash
 node --import tsx --test tests/*.test.ts
 npx tsc --noEmit
 ```
 
-## Project structure
+The current test suite covers catalog uniqueness, non-destructive catalog upgrades, revision timing, streak calculations, notes and preferences, anonymous access and account isolation.
 
-- `app/` – pages, styles, and the authenticated tracker API
-- `lib/catalog.ts`, `lib/catalog-expansion.ts` – curated practice catalog
-- `lib/tracker.ts`, `lib/practice.ts`, `lib/tracker-access.ts` – state validation, learning logic and access isolation
-- `components/` – dashboard and interface components
-- `db/`, `drizzle/` – database schema and migrations
-- `tests/` – catalog, practice and access-control tests
+## ☁️ Deployment
 
-## Deployment
+The working website is deployed as a full-stack application using Cloudflare Workers and D1 with the original host's authenticated request context.
 
-This is a full-stack application, not a static GitHub Pages website. Its production deployment uses Cloudflare Workers/D1 and the original hosting service's authenticated request context. Static GitHub Pages cannot run that backend or provide the same user account synchronization.
+GitHub stores the project source; a static GitHub Pages deployment alone cannot run the backend or synchronize account-specific records. A separate deployment must configure its own database binding and trusted authentication layer. Never trust identity headers supplied directly by visitors.
 
-See [runtime documentation](docs/runtime.md) for details. A new deployment must configure its own database binding and trusted identity layer; the manifest in this repository deliberately contains no existing deployment project ID. Never trust client-supplied identity headers on a public deployment.
+For details, see the [runtime documentation](docs/runtime.md).
 
-No user records, credentials, local database contents or deployment artifacts are included in this repository. The original hosted application remains independently deployed.
+## 🧩 Practice references
 
+- [Striver's A2Z DSA Sheet](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?open=none)
+- [LeetCode 75](https://leetcode.com/studyplan/leetcode-75/)
+- [Top Interview 150](https://leetcode.com/studyplan/top-interview-150/)
+- [NeetCode roadmap](https://neetcode.io/roadmap)
+- [GeeksforGeeks practice](https://www.geeksforgeeks.org/practice-problems)
+
+These are learning resources and original exercise destinations; the project is independently curated and is not affiliated with those platforms.
+
+## 👨‍💻 Author
+
+**Ritesh Yadav (Ritx)** — project creator.
+
+Built to help students practice consistently, understand the logic behind algorithms, and build confidence for technical interviews.
+
+[GitHub profile](https://github.com/riteshyadav-345) · [Live DSA Practice Tracker](https://ritx-dsa-practice.pointytruffle16.chatgpt.site/)
+
+<div align="center">
+
+**Practice. Learn. Revise. Improve.**
+
+</div>
